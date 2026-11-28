@@ -5,377 +5,375 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ArızaNedir | Sorunun çözümüne başla</title>
-<meta name="description" content="Cihazınızın, aracınızın veya elektronik ürününüzün sorununu anlamaya yardımcı olan ArızaNedir.">
+<meta name="description" content="Cihazınızın, aracınızın veya elektronik ürününüzün sorununu anlamanıza yardımcı olan ArızaNedir.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --green:#16834a;
-  --green-dark:#11673b;
-  --green-light:#eaf6ef;
-  --text:#17221c;
-  --muted:#647168;
-  --border:#e3e9e5;
-  --bg:#f6f8f7;
+--green:#16834a;
+--green-dark:#11673b;
+--green-light:#eaf6ef;
+--text:#17221c;
+--muted:#647168;
+--border:#e3e9e5;
+--bg:#f6f8f7;
 }
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  background:var(--bg);
-  color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+background:var(--bg);
+color:var(--text);
 }
 header{
-  background:white;
-  border-bottom:1px solid var(--border);
-  padding:17px 20px;
+background:white;
+padding:20px;
+border-bottom:1px solid var(--border);
 }
 .header-inner{
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+max-width:1000px;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
 }
 .logo{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:-.7px;
+display:flex;
+align-items:center;
+font-size:30px;
+font-weight:850;
+letter-spacing:-1.5px;
+color:var(--text);
 }
-.logo-icon{
-  width:40px;
-  height:40px;
-  background:var(--green);
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+.logo-green{color:var(--green)}
+.gear-e{
+width:35px;
+height:35px;
+display:inline-block;
+vertical-align:middle;
+margin:0 -1px;
 }
-.logo-text span{color:var(--green)}
-.header-label{
-  font-size:13px;
-  color:var(--muted);
+.header-note{
+font-size:12px;
+color:var(--muted);
 }
 .hero{
-  text-align:center;
-  padding:65px 20px 35px;
+text-align:center;
+padding:65px 20px 40px;
 }
 .hero h1{
-  font-size:clamp(32px,6vw,48px);
-  line-height:1.2;
-  letter-spacing:-1.5px;
-  margin-bottom:18px;
+font-size:clamp(32px,7vw,48px);
+line-height:1.2;
+margin-bottom:20px;
+letter-spacing:-1.5px;
 }
 .hero h1 span{color:var(--green)}
 .hero p{
-  max-width:650px;
-  margin:auto;
-  font-size:17px;
-  line-height:1.7;
-  color:var(--muted);
+max-width:700px;
+margin:auto;
+color:var(--muted);
+font-size:18px;
+line-height:1.7;
 }
 .container{
-  max-width:900px;
-  margin:auto;
-  padding:20px;
+max-width:1000px;
+margin:auto;
+padding:20px;
 }
 .section-title{
-  font-size:20px;
-  margin-bottom:20px;
+font-size:24px;
+font-weight:750;
+margin-bottom:22px;
 }
 .categories{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
 }
 .category{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:23px 15px;
-  text-align:center;
-  cursor:pointer;
-  transition:.2s;
+background:white;
+border:2px solid var(--border);
+border-radius:22px;
+padding:30px 18px;
+text-align:center;
+cursor:pointer;
+transition:.2s;
 }
 .category:hover{
-  border-color:var(--green);
-  transform:translateY(-3px);
+border-color:var(--green);
+transform:translateY(-3px);
 }
 .category.active{
-  border:2px solid var(--green);
-  background:#f0faf4;
+border-color:var(--green);
+background:var(--green-light);
 }
-.category .emoji{
-  font-size:34px;
-  margin-bottom:12px;
+.category-icon{
+font-size:42px;
+margin-bottom:15px;
 }
 .category h3{
-  font-size:16px;
-  margin-bottom:7px;
+font-size:21px;
+margin-bottom:8px;
 }
 .category p{
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.5;
+color:var(--muted);
+font-size:15px;
 }
 .form-box{
-  display:none;
-  margin-top:30px;
-  background:white;
-  padding:28px;
-  border-radius:20px;
-  border:1px solid var(--border);
+display:none;
+margin-top:35px;
+background:white;
+border:1px solid var(--border);
+border-radius:24px;
+padding:28px;
 }
 .form-box.show{display:block}
-.form-title{
-  font-size:22px;
-  margin-bottom:20px;
+.form-box h2{
+margin-bottom:20px;
+font-size:25px;
 }
 label{
-  display:block;
-  font-weight:600;
-  font-size:14px;
-  margin-bottom:9px;
+display:block;
+font-weight:650;
+margin-bottom:10px;
 }
 input,textarea,select{
-  width:100%;
-  padding:14px;
-  border:1px solid #dce4de;
-  border-radius:12px;
-  font-family:inherit;
-  font-size:15px;
-  background:white;
-  margin-bottom:20px;
-  outline:none;
+width:100%;
+border:1px solid var(--border);
+border-radius:12px;
+padding:15px;
+font-size:16px;
+margin-bottom:20px;
+background:white;
+color:var(--text);
 }
-input:focus,textarea:focus,select:focus{
-  border-color:var(--green);
+textarea{
+min-height:140px;
+resize:vertical;
 }
-textarea{min-height:140px;resize:vertical}
 button{
-  width:100%;
-  background:var(--green);
-  color:white;
-  padding:16px;
-  font-size:16px;
-  font-weight:700;
-  border:none;
-  border-radius:13px;
-  cursor:pointer;
-  transition:.2s;
+border:none;
+border-radius:14px;
+padding:16px 20px;
+font-size:17px;
+font-weight:700;
+cursor:pointer;
 }
-button:hover{background:var(--green-dark)}
+.primary{
+background:var(--green);
+color:white;
+width:100%;
+}
+.primary:hover{background:var(--green-dark)}
 .result{
-  display:none;
-  margin-top:25px;
-  padding:24px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:18px;
+display:none;
+margin-top:25px;
+background:var(--green-light);
+border:1px solid #c9e6d4;
+border-radius:18px;
+padding:22px;
+line-height:1.7;
+white-space:pre-wrap;
 }
 .result.show{display:block}
-.result h3{
-  font-size:22px;
-  margin-bottom:12px;
-}
-.result p{
-  line-height:1.7;
-  color:var(--muted);
-}
-.demo-notice{
-  margin-top:18px;
-  padding:14px;
-  background:#fff8e8;
-  color:#795c18;
-  border-radius:12px;
-  font-size:13px;
-  line-height:1.6;
-}
 footer{
-  text-align:center;
-  padding:35px 20px;
-  color:var(--muted);
-  font-size:13px;
-}
-footer .logo{
-  justify-content:center;
-  margin-bottom:12px;
+text-align:center;
+padding:40px 20px;
+color:var(--muted);
+font-size:14px;
 }
 @media(max-width:650px){
-  .categories{grid-template-columns:repeat(2,1fr)}
-  .hero{padding:45px 20px 30px}
-  .hero p{font-size:15px}
-  .form-box{padding:20px}
-  .header-label{display:none}
+.categories{grid-template-columns:repeat(2,1fr)}
+.category{padding:25px 12px}
+.category h3{font-size:18px}
+.category p{font-size:14px}
+.hero{padding-top:45px}
+.hero p{font-size:16px}
+.form-box{padding:20px}
+.logo{font-size:27px}
+.gear-e{width:31px;height:31px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="header-inner">
-    <div class="logo">
-      <div class="logo-icon">
-        <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M62 15C75 11 88 19 91 32L76 42L81 54L95 57C93 72 80 83 65 81L54 68L43 73L40 88C25 86 15 73 18 59L31 48L27 37L12 34C14 20 27 11 41 15L50 28L61 24L62 15Z" fill="white"/>
-          <path d="M37 63L63 37" stroke="#16834a" stroke-width="12" stroke-linecap="round"/>
-          <circle cx="36" cy="64" r="8" fill="#16834a"/>
-        </svg>
-      </div>
-      <div class="logo-text">Arıza<span>Nedir</span></div>
-    </div>
-    <div class="header-label">Sorunu anlamak, çözümün ilk adımıdır.</div>
-  </div>
+<div class="header-inner">
+<div class="logo">
+ArızaN
+<span class="logo-green">
+<svg class="gear-e" viewBox="0 0 100 100" aria-label="Dişli e">
+<g fill="#16834a">
+<rect x="39" y="2" width="22" height="24" rx="5"/>
+<rect x="39" y="74" width="22" height="24" rx="5"/>
+<rect x="2" y="39" width="24" height="22" rx="5"/>
+<rect x="74" y="39" width="24" height="22" rx="5"/>
+<rect x="12" y="12" width="20" height="22" rx="5" transform="rotate(-45 22 22)"/>
+<rect x="68" y="12" width="20" height="22" rx="5" transform="rotate(45 78 22)"/>
+<rect x="12" y="68" width="20" height="22" rx="5" transform="rotate(45 22 78)"/>
+<rect x="68" y="68" width="20" height="22" rx="5" transform="rotate(-45 78 78)"/>
+<circle cx="50" cy="50" r="37"/>
+</g>
+<circle cx="50" cy="50" r="23" fill="white"/>
+<path d="M30 48 Q31 34 50 34 Q69 34 70 50 L70 56 L40 56 Q43 65 55 63 Q61 63 66 59 L70 66 Q62 73 50 73 Q30 73 30 53 Z" fill="#16834a"/>
+<path d="M40 50 H70 V56 H40 Z" fill="white"/>
+</svg>
+</span><span class="logo-green">dir</span>
+</div>
+<div class="header-note">Sorunu anlamak, çözümün ilk adımıdır.</div>
+</div>
 </header>
 
 <section class="hero">
-  <h1>Neyin sorununu<br><span>çözmeye çalışıyorsunuz?</span></h1>
-  <p>Yaşadığınız arızayı anlatın. Sorunun olası nedenlerini anlamanıza ve atmanız gereken ilk adımları belirlemenize yardımcı olalım.</p>
+<h1>Neyin sorununu<br><span>çözmeye çalışıyorsunuz?</span></h1>
+<p>Yaşadığınız arızayı anlatın. Sorunun olası nedenlerini anlamanıza ve atmanız gereken ilk adımları belirlemenize yardımcı olalım.</p>
 </section>
 
-<main class="container">
-  <h2 class="section-title">Bir kategori seçin</h2>
+<div class="container">
+<h2 class="section-title">Bir kategori seçin</h2>
 
-  <div class="categories">
+<div class="categories">
 
-    <div class="category" onclick="selectCategory('Otomobil',this)">
-      <div class="emoji">🚗</div>
-      <h3>Otomobil</h3>
-      <p>Motor, elektrik, mekanik</p>
-    </div>
+<div class="category" onclick="selectCategory('Otomobil',this)">
+<div class="category-icon">🚗</div>
+<h3>Otomobil</h3>
+<p>Motor, elektrik, mekanik</p>
+</div>
 
-    <div class="category" onclick="selectCategory('Motosiklet',this)">
-      <div class="emoji">🏍️</div>
-      <h3>Motosiklet</h3>
-      <p>Motor, ateşleme, bakım</p>
-    </div>
+<div class="category" onclick="selectCategory('Motosiklet',this)">
+<div class="category-icon">🏍️</div>
+<h3>Motosiklet</h3>
+<p>Motor, ateşleme, bakım</p>
+</div>
 
-    <div class="category" onclick="selectCategory('Telefon',this)">
-      <div class="emoji">📱</div>
-      <h3>Telefon</h3>
-      <p>Donma, şarj, ekran</p>
-    </div>
+<div class="category" onclick="selectCategory('Telefon',this)">
+<div class="category-icon">📱</div>
+<h3>Telefon</h3>
+<p>Donma, şarj, ekran</p>
+</div>
 
-    <div class="category" onclick="selectCategory('Elektronik',this)">
-      <div class="emoji">🔌</div>
-      <h3>Elektronik</h3>
-      <p>Elektrik ve devre sorunları</p>
-    </div>
+<div class="category" onclick="selectCategory('Elektronik',this)">
+<div class="category-icon">🔌</div>
+<h3>Elektronik</h3>
+<p>Elektrik ve devre sorunları</p>
+</div>
 
-    <div class="category" onclick="selectCategory('Ev aletleri',this)">
-      <div class="emoji">🏠</div>
-      <h3>Ev Aletleri</h3>
-      <p>Makine ve cihaz arızaları</p>
-    </div>
+<div class="category" onclick="selectCategory('Ev Aletleri',this)">
+<div class="category-icon">🏠</div>
+<h3>Ev Aletleri</h3>
+<p>Makine ve cihaz arızaları</p>
+</div>
 
-    <div class="category" onclick="selectCategory('Diğer',this)">
-      <div class="emoji">🛠️</div>
-      <h3>Diğer</h3>
-      <p>Farklı sorunlar</p>
-    </div>
+<div class="category" onclick="selectCategory('Diğer',this)">
+<div class="category-icon">🛠️</div>
+<h3>Diğer</h3>
+<p>Farklı sorunlar</p>
+</div>
 
-  </div>
+</div>
 
-  <div class="form-box" id="problemForm">
-    <h2 class="form-title" id="selectedTitle">Sorununu anlat</h2>
+<div class="form-box" id="problemForm">
+<h2 id="selectedTitle">Sorununuzu anlatın</h2>
 
-    <label for="device">Cihaz / araç / model bilgisi</label>
-    <input id="device" placeholder="Örn: 2005 Toyota Avensis 2.0">
+<label for="device">Cihaz veya araç modeli (isteğe bağlı)</label>
+<input id="device" placeholder="Örn. Toyota Avensis 2005">
 
-    <label for="problem">Sorunu nasıl yaşıyorsunuz?</label>
-    <textarea id="problem" placeholder="Sorunu mümkün olduğunca detaylı anlatın. Ne zaman başladı, ne yaparken ortaya çıkıyor, hangi belirtiler var?"></textarea>
+<label for="problem">Yaşadığınız sorun</label>
+<textarea id="problem" placeholder="Sorunu mümkün olduğunca detaylı anlatın..."></textarea>
 
-    <label for="duration">Sorun ne zamandır var?</label>
-    <select id="duration">
-      <option value="">Seçiniz</option>
-      <option>Bugün başladı</option>
-      <option>Birkaç gündür</option>
-      <option>Bir haftadır</option>
-      <option>Bir aydır</option>
-      <option>Daha uzun süredir</option>
-    </select>
+<label for="duration">Sorun ne zamandır var?</label>
+<select id="duration">
+<option value="">Belirtmek istemiyorum</option>
+<option>Bugün başladı</option>
+<option>Bir kaç gündür</option>
+<option>Bir kaç haftadır</option>
+<option>Uzun zamandır</option>
+<option>Aralıklı olarak oluyor</option>
+</select>
 
-    <button onclick="analyzeProblem()">Sorunu değerlendir</button>
-  </div>
+<button class="primary" onclick="analyzeProblem()">Sorunu Değerlendir</button>
 
-  <div class="result" id="result">
-    <h3>İlk adım hazır</h3>
-    <p id="resultText"></p>
-    <div class="demo-notice">
-      <strong>Demo sürümü:</strong> Bu ekran henüz yapay zekâ sistemine bağlı değil. Gerçek arıza değerlendirme sistemi backend ve yapay zekâ bağlantısı tamamlandığında çalışacaktır.
-    </div>
-  </div>
-
-</main>
+<div class="result" id="result">
+<div id="resultText"></div>
+</div>
+</div>
+</div>
 
 <footer>
-  <div class="logo">
-    <div class="logo-icon">
-      <svg width="24" height="24" viewBox="0 0 100 100" fill="none">
-        <path d="M62 15C75 11 88 19 91 32L76 42L81 54L95 57C93 72 80 83 65 81L54 68L43 73L40 88C25 86 15 73 18 59L31 48L27 37L12 34C14 20 27 11 41 15L50 28L61 24L62 15Z" fill="white"/>
-        <path d="M37 63L63 37" stroke="#16834a" stroke-width="12" stroke-linecap="round"/>
-        <circle cx="36" cy="64" r="8" fill="#16834a"/>
-      </svg>
-    </div>
-    <div class="logo-text">Arıza<span>Nedir</span></div>
-  </div>
-  Sorunu anlamak, çözümün ilk adımıdır.<br>
-  © 2026 ArızaNedir
+<div class="logo" style="justify-content:center">
+ArızaN
+<span class="logo-green">
+<svg class="gear-e" viewBox="0 0 100 100">
+<g fill="#16834a">
+<rect x="39" y="2" width="22" height="24" rx="5"/>
+<rect x="39" y="74" width="22" height="24" rx="5"/>
+<rect x="2" y="39" width="24" height="22" rx="5"/>
+<rect x="74" y="39" width="24" height="22" rx="5"/>
+<rect x="12" y="12" width="20" height="22" rx="5" transform="rotate(-45 22 22)"/>
+<rect x="68" y="12" width="20" height="22" rx="5" transform="rotate(45 78 22)"/>
+<rect x="12" y="68" width="20" height="22" rx="5" transform="rotate(45 22 78)"/>
+<rect x="68" y="68" width="20" height="22" rx="5" transform="rotate(-45 78 78)"/>
+<circle cx="50" cy="50" r="37"/>
+</g>
+<circle cx="50" cy="50" r="23" fill="white"/>
+<path d="M30 48 Q31 34 50 34 Q69 34 70 50 L70 56 L40 56 Q43 65 55 63 Q61 63 66 59 L70 66 Q62 73 50 73 Q30 73 30 53 Z" fill="#16834a"/>
+<path d="M40 50 H70 V56 H40 Z" fill="white"/>
+</svg>
+</span><span class="logo-green">dir</span>
+</div>
+<p style="margin-top:10px">Sorunu anlamak, çözümün ilk adımıdır.</p>
+<p style="margin-top:15px">© 2026 ArızaNedir</p>
 </footer>
 
 <script>
 let selectedCategory="";
 
 function selectCategory(category,element){
-  selectedCategory=category;
+selectedCategory=category;
 
-  document.querySelectorAll(".category").forEach(item=>{
-    item.classList.remove("active");
-  });
+document.querySelectorAll(".category").forEach(item=>{
+item.classList.remove("active");
+});
 
-  element.classList.add("active");
+element.classList.add("active");
 
-  document.getElementById("selectedTitle").textContent=
-    category+" sorununuzu anlatın";
+document.getElementById("selectedTitle").textContent=
+category+" sorunununu anlatın";
 
-  document.getElementById("problemForm").classList.add("show");
-  document.getElementById("result").classList.remove("show");
+document.getElementById("problemForm").classList.add("show");
+document.getElementById("result").classList.remove("show");
 
-  document.getElementById("problemForm").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+document.getElementById("problemForm").scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
 }
 
 function analyzeProblem(){
-  const device=document.getElementById("device").value.trim();
-  const problem=document.getElementById("problem").value.trim();
-  const duration=document.getElementById("duration").value;
+const device=document.getElementById("device").value.trim();
+const problem=document.getElementById("problem").value.trim();
+const duration=document.getElementById("duration").value;
 
-  if(!problem){
-    alert("Lütfen sorununuzu açıklayın.");
-    return;
-  }
+if(!problem){
+alert("Lütfen sorununuzu açıklayın.");
+return;
+}
 
-  const resultText=document.getElementById("resultText");
+const resultText=document.getElementById("resultText");
 
-  resultText.textContent=
-    "Seçtiğiniz kategori: "+selectedCategory+
-    ". "+(device ? "Cihaz veya araç: "+device+". " : "")+
-    "Belirttiğiniz sorun: "+problem+
-    ". "+(duration ? "Sorunun süresi: "+duration+". " : "")+
-    "Bu bilgiler gerçek yapay zekâ analizine aktarılabilecek şekilde hazırlandı. " +
-    "ArızaNedir'in AI analiz sistemi henüz bağlanmadığı için şu anda kesin veya olası arıza teşhisi sunmuyor.";
+resultText.textContent=
+"Seçtiğiniz kategori: "+selectedCategory+".\n"+
+(device?"Cihaz veya araç: "+device+".\n":"")+
+"Belirttiğiniz sorun: "+problem+".\n"+
+(duration?"Sorunun süresi: "+duration+".\n":"")+
+"\nBu bilgiler gerçek yapay zekâ analizine aktarılabilecek şekilde hazırlandı.\n\n"+
+"ArızaNedir'in yapay zekâ analiz sistemi henüz bağlanmadığı için şu anda kesin veya olası arıza teşhisi sunmuyor.\n\n"+
+"Yapay zekâ bağlantısı tamamlandığında sistem sorununuzu analiz edecek, olası nedenleri sıralayacak ve kontrol etmeniz gereken adımları açıklayacak.";
 
-  document.getElementById("result").classList.add("show");
+document.getElementById("result").classList.add("show");
 
-  document.getElementById("result").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+document.getElementById("result").scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
 }
 </script>
-
 </body>
 </html>
