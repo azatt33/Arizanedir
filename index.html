@@ -1,171 +1,381 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ArızaNedir</title>
+<title>ArızaNedir | Sorunun çözümüne başla</title>
+<meta name="description" content="Cihazınızın, aracınızın veya elektronik ürününüzün sorununu anlamaya yardımcı olan ArızaNedir.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{background:#f7f9f8;color:#17221c}
-header{background:white;padding:20px;border-bottom:1px solid #e8ece9}
-.header-inner{max-width:1000px;margin:auto}
-.logo{font-size:24px;font-weight:800;color:#16834a}
-.logo span{color:#17221c}
-.hero{text-align:center;padding:60px 20px 35px}
-.hero h1{font-size:clamp(32px,7vw,48px);line-height:1.2;margin-bottom:18px}
-.hero h1 span{color:#16834a}
-.hero p{max-width:600px;margin:auto;color:#647168;font-size:17px;line-height:1.7}
-.container{max-width:900px;margin:auto;padding:20px}
-.section-title{font-size:20px;margin-bottom:20px}
-.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.category{background:white;border:1px solid #e3e9e5;border-radius:16px;padding:22px 18px;cursor:pointer;transition:.2s}
-.category:hover{border-color:#16834a;transform:translateY(-3px)}
-.category.active{border:2px solid #16834a;background:#f0faf4}
-.emoji{font-size:32px;margin-bottom:12px}
-.category h3{margin-bottom:7px}
-.category p{font-size:14px;color:#78847c;line-height:1.5}
-.form-box{display:none;margin-top:30px;background:white;padding:25px;border-radius:18px;border:1px solid #e3e9e5}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#16834a;
+  --green-dark:#11673b;
+  --green-light:#eaf6ef;
+  --text:#17221c;
+  --muted:#647168;
+  --border:#e3e9e5;
+  --bg:#f6f8f7;
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:white;
+  border-bottom:1px solid var(--border);
+  padding:17px 20px;
+}
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-.7px;
+}
+.logo-icon{
+  width:40px;
+  height:40px;
+  background:var(--green);
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.logo-text span{color:var(--green)}
+.header-label{
+  font-size:13px;
+  color:var(--muted);
+}
+.hero{
+  text-align:center;
+  padding:65px 20px 35px;
+}
+.hero h1{
+  font-size:clamp(32px,6vw,48px);
+  line-height:1.2;
+  letter-spacing:-1.5px;
+  margin-bottom:18px;
+}
+.hero h1 span{color:var(--green)}
+.hero p{
+  max-width:650px;
+  margin:auto;
+  font-size:17px;
+  line-height:1.7;
+  color:var(--muted);
+}
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+.section-title{
+  font-size:20px;
+  margin-bottom:20px;
+}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.category{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:23px 15px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+.category:hover{
+  border-color:var(--green);
+  transform:translateY(-3px);
+}
+.category.active{
+  border:2px solid var(--green);
+  background:#f0faf4;
+}
+.category .emoji{
+  font-size:34px;
+  margin-bottom:12px;
+}
+.category h3{
+  font-size:16px;
+  margin-bottom:7px;
+}
+.category p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5;
+}
+.form-box{
+  display:none;
+  margin-top:30px;
+  background:white;
+  padding:28px;
+  border-radius:20px;
+  border:1px solid var(--border);
+}
 .form-box.show{display:block}
-.form-box p{color:#718078;margin:15px 0;line-height:1.6}
-label{display:block;margin:18px 0 8px;font-weight:600}
-input,textarea,select{width:100%;padding:14px;border:1px solid #dce4de;border-radius:10px;font-size:16px;background:white}
-textarea{min-height:130px}
-button{border:none;cursor:pointer}
-.submit-btn{width:100%;background:#16834a;color:white;padding:16px;font-size:16px;font-weight:700;border-radius:12px;margin-top:22px}
-.result{display:none;margin-top:25px;padding:20px;background:#f0faf4;border:1px solid #d0ead9;border-radius:14px;line-height:1.7}
+.form-title{
+  font-size:22px;
+  margin-bottom:20px;
+}
+label{
+  display:block;
+  font-weight:600;
+  font-size:14px;
+  margin-bottom:9px;
+}
+input,textarea,select{
+  width:100%;
+  padding:14px;
+  border:1px solid #dce4de;
+  border-radius:12px;
+  font-family:inherit;
+  font-size:15px;
+  background:white;
+  margin-bottom:20px;
+  outline:none;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--green);
+}
+textarea{min-height:140px;resize:vertical}
+button{
+  width:100%;
+  background:var(--green);
+  color:white;
+  padding:16px;
+  font-size:16px;
+  font-weight:700;
+  border:none;
+  border-radius:13px;
+  cursor:pointer;
+  transition:.2s;
+}
+button:hover{background:var(--green-dark)}
+.result{
+  display:none;
+  margin-top:25px;
+  padding:24px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+}
 .result.show{display:block}
-.notice{margin-top:20px;background:#fff8e8;color:#7b5c1c;border-radius:12px;padding:15px;font-size:13px;line-height:1.6}
-footer{margin-top:60px;background:white;border-top:1px solid #e8ece9;text-align:center;padding:30px 20px;color:#78847c;font-size:14px}
-@media(max-width:600px){.categories{grid-template-columns:1fr}.hero{padding-top:45px}.form-box{padding:20px}}
+.result h3{
+  font-size:22px;
+  margin-bottom:12px;
+}
+.result p{
+  line-height:1.7;
+  color:var(--muted);
+}
+.demo-notice{
+  margin-top:18px;
+  padding:14px;
+  background:#fff8e8;
+  color:#795c18;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.6;
+}
+footer{
+  text-align:center;
+  padding:35px 20px;
+  color:var(--muted);
+  font-size:13px;
+}
+footer .logo{
+  justify-content:center;
+  margin-bottom:12px;
+}
+@media(max-width:650px){
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:45px 20px 30px}
+  .hero p{font-size:15px}
+  .form-box{padding:20px}
+  .header-label{display:none}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="header-inner">
-<div class="logo">Arıza<span>Nedir</span></div>
-</div>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M62 15C75 11 88 19 91 32L76 42L81 54L95 57C93 72 80 83 65 81L54 68L43 73L40 88C25 86 15 73 18 59L31 48L27 37L12 34C14 20 27 11 41 15L50 28L61 24L62 15Z" fill="white"/>
+          <path d="M37 63L63 37" stroke="#16834a" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="36" cy="64" r="8" fill="#16834a"/>
+        </svg>
+      </div>
+      <div class="logo-text">Arıza<span>Nedir</span></div>
+    </div>
+    <div class="header-label">Sorunu anlamak, çözümün ilk adımıdır.</div>
+  </div>
 </header>
 
 <section class="hero">
-<h1>Neyin sorununu<br><span>çözmeye çalışıyorsunuz?</span></h1>
-<p>Sorununuzu anlatın. Belirtileri değerlendirelim, olası nedenleri bulalım ve çözüm yolunu birlikte belirleyelim.</p>
+  <h1>Neyin sorununu<br><span>çözmeye çalışıyorsunuz?</span></h1>
+  <p>Yaşadığınız arızayı anlatın. Sorunun olası nedenlerini anlamanıza ve atmanız gereken ilk adımları belirlemenize yardımcı olalım.</p>
 </section>
 
 <main class="container">
-<h2 class="section-title">Cihazınızı seçin</h2>
+  <h2 class="section-title">Bir kategori seçin</h2>
 
-<div class="categories">
-<div class="category" onclick="selectCategory('Otomobil',this)">
-<div class="emoji">🚗</div>
-<h3>Otomobil</h3>
-<p>Motor, elektrik, şanzıman ve diğer araç sorunları.</p>
-</div>
+  <div class="categories">
 
-<div class="category" onclick="selectCategory('Motosiklet',this)">
-<div class="emoji">🏍️</div>
-<h3>Motosiklet</h3>
-<p>Motor, mekanik, elektronik ve performans sorunları.</p>
-</div>
+    <div class="category" onclick="selectCategory('Otomobil',this)">
+      <div class="emoji">🚗</div>
+      <h3>Otomobil</h3>
+      <p>Motor, elektrik, mekanik</p>
+    </div>
 
-<div class="category" onclick="selectCategory('Telefon',this)">
-<div class="emoji">📱</div>
-<h3>Telefon</h3>
-<p>Batarya, ekran, yazılım ve bağlantı problemleri.</p>
-</div>
+    <div class="category" onclick="selectCategory('Motosiklet',this)">
+      <div class="emoji">🏍️</div>
+      <h3>Motosiklet</h3>
+      <p>Motor, ateşleme, bakım</p>
+    </div>
 
-<div class="category" onclick="selectCategory('Elektronik',this)">
-<div class="emoji">💻</div>
-<h3>Elektronik</h3>
-<p>Bilgisayar, televizyon ve elektronik cihaz sorunları.</p>
-</div>
+    <div class="category" onclick="selectCategory('Telefon',this)">
+      <div class="emoji">📱</div>
+      <h3>Telefon</h3>
+      <p>Donma, şarj, ekran</p>
+    </div>
 
-<div class="category" onclick="selectCategory('Ev Aletleri',this)">
-<div class="emoji">🧰</div>
-<h3>Ev Aletleri</h3>
-<p>Beyaz eşya ve ev cihazlarının arızaları.</p>
-</div>
+    <div class="category" onclick="selectCategory('Elektronik',this)">
+      <div class="emoji">🔌</div>
+      <h3>Elektronik</h3>
+      <p>Elektrik ve devre sorunları</p>
+    </div>
 
-<div class="category" onclick="selectCategory('Diğer',this)">
-<div class="emoji">🔧</div>
-<h3>Diğer Cihazlar</h3>
-<p>Listede olmayan cihaz ve ekipmanlar.</p>
-</div>
-</div>
+    <div class="category" onclick="selectCategory('Ev aletleri',this)">
+      <div class="emoji">🏠</div>
+      <h3>Ev Aletleri</h3>
+      <p>Makine ve cihaz arızaları</p>
+    </div>
 
-<div class="form-box" id="problemForm">
-<h2 id="selectedTitle">Sorununuzu anlatın</h2>
-<p>Cihazınızla ilgili bilgileri girin. Daha doğru bir değerlendirme için ayrıntı vermeniz önemlidir.</p>
+    <div class="category" onclick="selectCategory('Diğer',this)">
+      <div class="emoji">🛠️</div>
+      <h3>Diğer</h3>
+      <p>Farklı sorunlar</p>
+    </div>
 
-<label>Cihaz / Model</label>
-<input type="text" id="device" placeholder="Örn: Toyota Corolla 2012">
+  </div>
 
-<label>Belirti veya sorun</label>
-<textarea id="problem" placeholder="Sorunu ne zaman fark ettiniz? Ne oluyor? Ses, koku, ışık, performans değişikliği var mı?"></textarea>
+  <div class="form-box" id="problemForm">
+    <h2 class="form-title" id="selectedTitle">Sorununu anlat</h2>
 
-<label>Ne zamandır devam ediyor?</label>
-<select id="duration">
-<option value="">Seçiniz</option>
-<option>Bugün başladı</option>
-<option>Birkaç gündür</option>
-<option>Bir haftadır</option>
-<option>Bir aydan uzun</option>
-<option>Aralıklı olarak oluyor</option>
-</select>
+    <label for="device">Cihaz / araç / model bilgisi</label>
+    <input id="device" placeholder="Örn: 2005 Toyota Avensis 2.0">
 
-<button class="submit-btn" onclick="analyzeProblem()">Sorunu Değerlendir</button>
+    <label for="problem">Sorunu nasıl yaşıyorsunuz?</label>
+    <textarea id="problem" placeholder="Sorunu mümkün olduğunca detaylı anlatın. Ne zaman başladı, ne yaparken ortaya çıkıyor, hangi belirtiler var?"></textarea>
 
-<div class="result" id="result">
-<h3>Bilgileriniz hazır</h3>
-<p id="resultText"></p>
-</div>
+    <label for="duration">Sorun ne zamandır var?</label>
+    <select id="duration">
+      <option value="">Seçiniz</option>
+      <option>Bugün başladı</option>
+      <option>Birkaç gündür</option>
+      <option>Bir haftadır</option>
+      <option>Bir aydır</option>
+      <option>Daha uzun süredir</option>
+    </select>
 
-<div class="notice">
-Bu platformun değerlendirmeleri ön teşhis niteliğindedir. Güvenlik açısından kritik arızalarda cihazı kullanmayı bırakın ve uzman desteği alın.
-</div>
-</div>
+    <button onclick="analyzeProblem()">Sorunu değerlendir</button>
+  </div>
+
+  <div class="result" id="result">
+    <h3>İlk adım hazır</h3>
+    <p id="resultText"></p>
+    <div class="demo-notice">
+      <strong>Demo sürümü:</strong> Bu ekran henüz yapay zekâ sistemine bağlı değil. Gerçek arıza değerlendirme sistemi backend ve yapay zekâ bağlantısı tamamlandığında çalışacaktır.
+    </div>
+  </div>
+
 </main>
 
 <footer>
-<div class="logo">Arıza<span>Nedir</span></div>
-<p style="margin-top:10px">Sorunu anlamak, çözümün ilk adımıdır.</p>
-<p style="margin-top:15px">© 2026 ArızaNedir</p>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="24" height="24" viewBox="0 0 100 100" fill="none">
+        <path d="M62 15C75 11 88 19 91 32L76 42L81 54L95 57C93 72 80 83 65 81L54 68L43 73L40 88C25 86 15 73 18 59L31 48L27 37L12 34C14 20 27 11 41 15L50 28L61 24L62 15Z" fill="white"/>
+        <path d="M37 63L63 37" stroke="#16834a" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="36" cy="64" r="8" fill="#16834a"/>
+      </svg>
+    </div>
+    <div class="logo-text">Arıza<span>Nedir</span></div>
+  </div>
+  Sorunu anlamak, çözümün ilk adımıdır.<br>
+  © 2026 ArızaNedir
 </footer>
 
 <script>
 let selectedCategory="";
 
 function selectCategory(category,element){
-selectedCategory=category;
-document.querySelectorAll(".category").forEach(function(item){
-item.classList.remove("active");
-});
-element.classList.add("active");
-document.getElementById("selectedTitle").textContent=category+" sorununu anlatın";
-document.getElementById("problemForm").classList.add("show");
-document.getElementById("result").classList.remove("show");
-document.getElementById("problemForm").scrollIntoView({behavior:"smooth",block:"start"});
+  selectedCategory=category;
+
+  document.querySelectorAll(".category").forEach(item=>{
+    item.classList.remove("active");
+  });
+
+  element.classList.add("active");
+
+  document.getElementById("selectedTitle").textContent=
+    category+" sorununuzu anlatın";
+
+  document.getElementById("problemForm").classList.add("show");
+  document.getElementById("result").classList.remove("show");
+
+  document.getElementById("problemForm").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 }
 
 function analyzeProblem(){
-const device=document.getElementById("device").value.trim();
-const problem=document.getElementById("problem").value.trim();
-const duration=document.getElementById("duration").value;
+  const device=document.getElementById("device").value.trim();
+  const problem=document.getElementById("problem").value.trim();
+  const duration=document.getElementById("duration").value;
 
-if(!problem){
-alert("Lütfen sorununuzu açıklayın.");
-return;
-}
+  if(!problem){
+    alert("Lütfen sorununuzu açıklayın.");
+    return;
+  }
 
-const resultText=document.getElementById("resultText");
-resultText.innerHTML="<strong>Kategori:</strong> "+selectedCategory+
-"<br><strong>Cihaz:</strong> "+(device||"Belirtilmedi")+
-"<br><strong>Belirti:</strong> "+problem.replace(/</g,"&lt;").replace(/>/g,"&gt;")+
-"<br><strong>Süre:</strong> "+(duration||"Belirtilmedi")+
-"<br><br>Bu bilgiler henüz gerçek yapay zeka analiz motoruna gönderilmiyor. Bir sonraki geliştirme aşamasında belirtilerinizi analiz eden yapay zeka sistemini bağlayacağız.";
+  const resultText=document.getElementById("resultText");
 
-document.getElementById("result").classList.add("show");
-document.getElementById("result").scrollIntoView({behavior:"smooth",block:"center"});
+  resultText.textContent=
+    "Seçtiğiniz kategori: "+selectedCategory+
+    ". "+(device ? "Cihaz veya araç: "+device+". " : "")+
+    "Belirttiğiniz sorun: "+problem+
+    ". "+(duration ? "Sorunun süresi: "+duration+". " : "")+
+    "Bu bilgiler gerçek yapay zekâ analizine aktarılabilecek şekilde hazırlandı. " +
+    "ArızaNedir'in AI analiz sistemi henüz bağlanmadığı için şu anda kesin veya olası arıza teşhisi sunmuyor.";
+
+  document.getElementById("result").classList.add("show");
+
+  document.getElementById("result").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 }
 </script>
+
 </body>
 </html>
