@@ -1,64 +1,63 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
 <title>ArızaNedir</title>
-<meta name="description" content="Yaşadığınız arızayı anlatın, olası nedenleri ve ilk çözüm adımlarını öğrenin.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--green:#19834b;--text:#19231d;--muted:#68746c;--border:#e3e9e5;--bg:#f5f8f6}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-header{background:#fff;border-bottom:1px solid var(--border);padding:15px 20px}
-.header-inner{max-width:1100px;margin:auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{display:block;width:min(320px,72vw);height:auto;max-height:84px;object-fit:contain;flex:0 1 auto}
-.tagline{font-size:13px;color:var(--muted)}
-main{max-width:1050px;margin:auto;padding:40px 20px 65px}
-.hero{text-align:center;padding:20px 0 48px}
-.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.16;letter-spacing:-2px;margin-bottom:22px}
-.hero h1 span{color:var(--green)}
-.hero p{max-width:740px;margin:auto;font-size:clamp(16px,2.5vw,21px);color:var(--muted)}
+body{font-family:Arial,sans-serif;background:#f5f8f6;color:#19231d}
+header{background:white;padding:15px 20px;border-bottom:1px solid #e3e9e5}
+.header-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.logo{width:min(360px,85vw);height:auto;display:block}
+.tagline{font-size:13px;color:#68746c}
+main{max-width:1050px;margin:auto;padding:40px 20px}
+.hero{text-align:center;padding:20px 0 45px}
+.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.2;margin-bottom:20px}
+.hero h1 span{color:#19834b}
+.hero p{max-width:740px;margin:auto;font-size:20px;color:#68746c;line-height:1.6}
 .section-title{font-size:25px;margin-bottom:20px}
-.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.category{background:#fff;border:1px solid var(--border);border-radius:22px;min-height:165px;padding:26px 16px;text-align:center;cursor:pointer;transition:all .2s}
-.category:hover{transform:translateY(-3px);border-color:#b9d9c6}
-.category.active{border:2px solid var(--green);background:#eff8f2}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.category{background:white;border:1px solid #e3e9e5;border-radius:22px;min-height:165px;padding:25px 15px;text-align:center;cursor:pointer}
+.category.active{border:2px solid #19834b;background:#eff8f2}
 .emoji{font-size:40px;margin-bottom:10px}
 .category h3{font-size:20px;margin-bottom:5px}
-.category p{font-size:14px;color:var(--muted)}
-.panel{margin-top:30px;padding:28px;background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:0 5px 20px rgba(20,50,30,.035)}
+.category p{font-size:14px;color:#68746c}
+.panel{margin-top:30px;padding:28px;background:white;border:1px solid #e3e9e5;border-radius:24px}
 .panel h2{font-size:23px;margin-bottom:8px}
-.panel-description{color:var(--muted);margin-bottom:22px}
-label{display:block;font-weight:700;margin:17px 0 8px}
-input,textarea{width:100%;padding:15px;border:1px solid #dce5df;border-radius:14px;background:#fff;color:var(--text);font:inherit;font-size:16px;outline:none}
-input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(25,131,75,.1)}
+.panel-description{color:#68746c;margin-bottom:20px}
+label{display:block;font-weight:bold;margin:17px 0 8px}
+input,textarea{width:100%;padding:15px;border:1px solid #dce5df;border-radius:14px;font:inherit;font-size:16px}
 textarea{min-height:150px;resize:vertical}
-.button{display:block;width:100%;padding:16px;margin-top:22px;background:var(--green);color:#fff;border:0;border-radius:15px;font-size:17px;font-weight:750;cursor:pointer}
-.button:hover{background:#12653b}
+.button{width:100%;padding:16px;margin-top:22px;background:#19834b;color:white;border:0;border-radius:15px;font-size:17px;font-weight:bold;cursor:pointer}
 .result{display:none;margin-top:24px;border:1px solid #cde5d4;background:#f0f8f3;padding:22px;border-radius:18px}
 .result.visible{display:block}
-.result h3{color:#12653b;margin-bottom:12px}
-.result-content{white-space:pre-wrap;overflow-wrap:anywhere}
-.notice{text-align:center;font-size:13px;color:var(--muted);margin-top:20px}
-footer{text-align:center;padding:25px 15px;color:var(--muted);border-top:1px solid var(--border);background:#fff}
-@media(max-width:700px){main{padding:25px 16px 45px}.header-inner{min-height:58px}.logo{width:min(285px,72vw);max-height:74px}.tagline{display:none}.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.category{min-height:150px;padding:22px 10px}.panel{padding:20px}.hero{padding-bottom:35px}}
-@media(max-width:380px){.category h3{font-size:17px}.category p{font-size:12px}}
+.notice{text-align:center;font-size:13px;color:#68746c;margin-top:20px}
+footer{text-align:center;padding:25px;background:white;color:#68746c}
+@media(max-width:700px){
+main{padding:25px 16px}
+.tagline{display:none}
+.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.category{min-height:150px;padding:22px 10px}
+.panel{padding:20px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <div class="header-inner">
-<img class="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAsICAoIBwsKCQoNDAsNERwSEQ8PESIZGhQcKSQrKigkJyctMkA3LTA9MCcnOEw5PUNFSElIKzZPVU5GVEBHSEX/2wBDAQwNDREPESESEiFFLicuRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUX/wAARCACgAmkDASIAAhEBAxEB/8QAHAABAAICAwEAAAAAAAAAAAAAAAEHBQYDBAgC/8QAUhAAAQMCAgQHCQ0ECAUFAAAAAQACAwQFBhESITFBBxNRYXGB0RQWIjU2dJGxshUjMkJSVFVyc5KTocEXMzTCJENEU2JjlOElJqKj8GSCs9Lx/8QAGQEBAQEBAQEAAAAAAAAAAAAAAAMEAQIF/8QAIBEBAAICAwEBAQEBAAAAAAAAAAECAxESEyExUTJBIv/aAAwDAQACEQMRAD8AttETcgIiICIiAiIgIiICIiCVCb0QSoREBETcgb1KhEE7VCb0QEREBEUoIRFKCFKhEBN6ZJuQERSghFKhARFKCEyREBERARSoQEREDciIgKVCICIiAiIgIpUIJUbkRARSoQERNyAiIgIiIClQiAiJvQSihEBERA3JuREBSoUoIyUqE3oJRQiAoc4NaXOIAGsk7lK1rHNz9z8PyRMdlLVHim9Hxj6PWuWnUbctOo2zXurQfPab8Vvanutb/n1N+K3tVGahsUauRZ++fxDun8XrHcaKV4jiq4Hvdsa2QEnqXaVC0lS+iq4qmEZSROD2nnCvGgq46+hhqojmyZgeOtUx5OalL8nZRFKqohN6IgKVG9EBERAREQEREBERBKhEQEREBERAREQFKhEBFKg7EBSvOGIsQXiHEl0jjulaxjKqVrWtncAAHHIAZrGd8d6+l67/AFD+1B6iULzTbcY3u23CCrFxqpuKeHGKWZzmvG8EE8i9EWe7U18tVPcKN+lFM3McrTvB5wdSDvKVClBG5FrHCJUzUmCLjNTTSQytDMnxuLSPDGwhUL3x3r6Xrv8AUP7UHqFF5eOI71kf+K13+of2r0jYtP3Atxle6SQ00Zc9xzLjojWUGQREQN6bkXxM/ionyZZ6LS7LoQfalVfLwj3UnwIKVg3eC4/quzZ8eXKtu1JSzxQGOaQMdotIIz37VLtrvSfbVY6hNylVUQiIgIiICIiAilQdQQEXnWux3iaOvqWMvNQ1rZXAAZahmeZcHf8A4o+m6n8uxB6RTetC4Kr1cb3Zq2W51clTJHUaLXPy1DRByWx4rv8AHhqwVFxe0PezJsTD8d52D9epBmHvZG3Se4NHK45KWva9ukxwcOUHNeXbvfbjfat1TcqqSZ5OoE+C3mA2ALkseIrlh2sbUW6pewg+FGTmx45CEHp9FjMP3mLEFkpblCNETszLM89Fw1EdRzWTQFKKEBFKjcgIiICIiAiKUEIilBCqjHd07vvroGHOKkHFj6213Z1Kx73cm2q0VNW7LONngjlcdQHpVJySOlkc+Rxc5xLiTvJWfNbzSGa3mnx1qFOSyNdZpqG10Fa/W2sDjll8HI6vSNazRG2eI2xqsng4unHUE1ukPh07tNmfyD2H1qtupZbDd0NovlNUF2URdoSfVOo9vUveO3Gz1SdSutRvQHMZgotzaIi+DPH/AHjfvIPtN64+Pi/vG/eX21zXDNpBHKDmmzaVK6lXcaOgbpVdTFCDs03gZrrUWIbXcKjuekrI5ZciQwZ5nJc3Dm4ZNFwuqoI3Fr5o2uG0FwBUd3UvziL74TcO7hzouKOohmJEcrHkbQ1wKmSohhyEsrGZ7NJwC7s25Nyldfu6l+cw/iBO7qX5zD98Lm4c3DsKNy4O7qX5zD+IFHd9L85h/ECbg3DsIuv3dSn+0RffC+mVUErtGOaN7uRrgSm4Nw5lKIuuoRdapuNHRD+lVUMPM94CxzsX2NrsjcYs+bM/oucohzcM0pWKgxHaKk5RXGnJ5C8N9ayTHtkaKk/9k=" alt="ArızaNedir" width="617" height="160">
+<img class="logo" src="logo.jpg" alt="ArızaNedir logo">
 <div class="tagline">Sorunu anlamak, çözümün ilk adımıdır.</div>
 </div>
 </header>
+
 <main>
 <section class="hero">
 <h1>Neyin sorununu<br><span>çözmeye çalışıyorsunuz?</span></h1>
 <p>Yaşadığınız arızayı anlatın. Sorunun olası nedenlerini anlamanıza ve atmanız gereken ilk adımları belirlemenize yardımcı olalım.</p>
 </section>
+
 <section>
 <h2 class="section-title">Bir kategori seçin</h2>
 <div class="categories">
@@ -70,25 +69,37 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);border-top:1px sol
 <div class="category" data-category="Diğer"><div class="emoji">🛠️</div><h3>Diğer</h3><p>Farklı sorunlar</p></div>
 </div>
 </section>
+
 <section class="panel">
 <h2>Arızanızı anlatın</h2>
-<p class="panel-description">Ne olduğunu mümkün olduğunca detaylı anlatın.</p>
+<p class="panel-description">Sorununuzu mümkün olduğunca detaylı anlatın.</p>
+
 <form id="diagnosisForm">
 <label for="device">Cihaz veya araç modeli</label>
 <input id="device" type="text" placeholder="Örn. 2005 Toyota Avensis 2.0">
+
 <label for="problem">Yaşadığınız sorun</label>
 <textarea id="problem" placeholder="Arızayı, belirtileri, sesleri, uyarıları ve nasıl başladığını anlatın..." required></textarea>
+
 <label for="duration">Sorun ne zamandır var?</label>
 <input id="duration" type="text" placeholder="Örn. 3 gündür, bugün başladı...">
+
 <button class="button" type="submit">Sorunu değerlendirmeye başla</button>
 </form>
-<div class="result" id="result"><h3>Arıza bilgileriniz hazır</h3><div class="result-content" id="resultContent"></div></div>
+
+<div class="result" id="result">
+<h3>Arıza bilgileriniz</h3>
+<div id="resultContent" style="white-space:pre-wrap"></div>
+</div>
 <p class="notice">ArızaNedir ön değerlendirme amacı taşır. Kritik arızalarda profesyonel kontrol gereklidir.</p>
 </section>
 </main>
+
 <footer>ArızaNedir © 2026</footer>
+
 <script>
 let selectedCategory="";
+
 document.querySelectorAll(".category").forEach(category=>{
 category.addEventListener("click",function(){
 document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
@@ -96,20 +107,28 @@ this.classList.add("active");
 selectedCategory=this.dataset.category;
 });
 });
+
 document.getElementById("diagnosisForm").addEventListener("submit",function(event){
 event.preventDefault();
-if(!selectedCategory){alert("Lütfen önce bir kategori seçin.");return;}
+
+if(!selectedCategory){
+alert("Lütfen önce bir kategori seçin.");
+return;
+}
+
 const device=document.getElementById("device").value.trim();
 const problem=document.getElementById("problem").value.trim();
 const duration=document.getElementById("duration").value.trim();
-const content="Kategori: "+selectedCategory+"\n\n"+
+
+document.getElementById("resultContent").textContent=
+"Kategori: "+selectedCategory+"\n\n"+
 "Cihaz veya araç: "+(device||"Belirtilmedi")+"\n\n"+
 "Arıza açıklaması:\n"+problem+"\n\n"+
 "Sorun süresi: "+(duration||"Belirtilmedi");
-document.getElementById("resultContent").textContent=content;
+
 const result=document.getElementById("result");
 result.classList.add("visible");
-result.scrollIntoView({behavior:"smooth",block:"start"});
+result.scrollIntoView({behavior:"smooth"});
 });
 </script>
 </body>
