@@ -4,15 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 <title>ArızaNedir</title>
-<meta name="description" content="Arızanı anlat, olası nedenleri öğren.">
+<meta name="description" content="Yaşadığınız arızayı anlatın, olası nedenleri ve ilk çözüm adımlarını öğrenin.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--green:#19834b;--text:#19231d;--muted:#68746c;--border:#e3e9e5;--bg:#f5f8f6}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-header{background:#fff;border-bottom:1px solid var(--border);padding:17px 20px}
-.header-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{width:300px;max-width:75vw;height:auto;display:block}
+header{background:#fff;border-bottom:1px solid var(--border);padding:15px 20px}
+.header-inner{max-width:1100px;margin:auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{display:block;width:min(320px,72vw);height:auto;max-height:84px;object-fit:contain;flex:0 1 auto}
 .tagline{font-size:13px;color:var(--muted)}
 main{max-width:1050px;margin:auto;padding:40px 20px 65px}
 .hero{text-align:center;padding:20px 0 48px}
@@ -20,7 +21,7 @@ main{max-width:1050px;margin:auto;padding:40px 20px 65px}
 .hero h1 span{color:var(--green)}
 .hero p{max-width:740px;margin:auto;font-size:clamp(16px,2.5vw,21px);color:var(--muted)}
 .section-title{font-size:25px;margin-bottom:20px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .category{background:#fff;border:1px solid var(--border);border-radius:22px;min-height:165px;padding:26px 16px;text-align:center;cursor:pointer;transition:all .2s}
 .category:hover{transform:translateY(-3px);border-color:#b9d9c6}
 .category.active{border:2px solid var(--green);background:#eff8f2}
@@ -31,10 +32,10 @@ main{max-width:1050px;margin:auto;padding:40px 20px 65px}
 .panel h2{font-size:23px;margin-bottom:8px}
 .panel-description{color:var(--muted);margin-bottom:22px}
 label{display:block;font-weight:700;margin:17px 0 8px}
-input,textarea{width:100%;padding:15px;border:1px solid #dce5df;border-radius:14px;background:#fff;color:var(--text);font-family:inherit;font-size:16px;outline:none}
+input,textarea{width:100%;padding:15px;border:1px solid #dce5df;border-radius:14px;background:#fff;color:var(--text);font:inherit;font-size:16px;outline:none}
 input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(25,131,75,.1)}
 textarea{min-height:150px;resize:vertical}
-.button{display:block;width:100%;padding:16px;margin-top:22px;background:var(--green);color:#fff;border:none;border-radius:15px;font-size:17px;font-weight:750;cursor:pointer}
+.button{display:block;width:100%;padding:16px;margin-top:22px;background:var(--green);color:#fff;border:0;border-radius:15px;font-size:17px;font-weight:750;cursor:pointer}
 .button:hover{background:#12653b}
 .result{display:none;margin-top:24px;border:1px solid #cde5d4;background:#f0f8f3;padding:22px;border-radius:18px}
 .result.visible{display:block}
@@ -42,39 +43,74 @@ textarea{min-height:150px;resize:vertical}
 .result-content{white-space:pre-wrap;overflow-wrap:anywhere}
 .notice{text-align:center;font-size:13px;color:var(--muted);margin-top:20px}
 footer{text-align:center;padding:25px 15px;color:var(--muted);border-top:1px solid var(--border);background:#fff}
-@media(max-width:700px){main{padding:25px 16px 45px}.tagline{display:none}.categories{grid-template-columns:repeat(2,1fr);gap:12px}.category{min-height:150px;padding:22px 10px}.panel{padding:20px}.hero{padding-bottom:35px}}
+@media(max-width:700px){main{padding:25px 16px 45px}.header-inner{min-height:58px}.logo{width:min(285px,72vw);max-height:74px}.tagline{display:none}.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.category{min-height:150px;padding:22px 10px}.panel{padding:20px}.hero{padding-bottom:35px}}
 @media(max-width:380px){.category h3{font-size:17px}.category p{font-size:12px}}
 </style>
 </head>
 <body>
-<header><div class="header-inner">
-<img class="logo" src="data:image/jpeg;base64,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" alt="ArızaNedir logo">
+<header>
+<div class="header-inner">
+<img class="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAsICAoIBwsKCQoNDAsNERwSEQ8PESIZGhQcKSQrKigkJyctMkA3LTA9MCcnOEw5PUNFSElIKzZPVU5GVEBHSEX/2wBDAQwNDREPESESEiFFLicuRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUX/wAARCACgAmkDASIAAhEBAxEB/8QAHAABAAICAwEAAAAAAAAAAAAAAAEHBQYDBAgC/8QAUhAAAQMCAgQHCQ0ECAUFAAAAAQACAwQFBhESITFBBxNRYXGB0RQWIjU2dJGxshUjMkJSVFVyc5KTocEXMzTCJENEU2JjlOElJqKj8GSCs9Lx/8QAGQEBAQEBAQEAAAAAAAAAAAAAAAMEAQIF/8QAIBEBAAICAwEBAQEBAAAAAAAAAAECAxESEyExUTJBIv/aAAwDAQACEQMRAD8AttETcgIiICIiAiIgIiICIiCVCb0QSoREBETcgb1KhEE7VCb0QEREBEUoIRFKCFKhEBN6ZJuQERSghFKhARFKCEyREBERARSoQEREDciIgKVCICIiAiIgIpUIJUbkRARSoQERNyAiIgIiIClQiAiJvQSihEBERA3JuREBSoUoIyUqE3oJRQiAoc4NaXOIAGsk7lK1rHNz9z8PyRMdlLVHim9Hxj6PWuWnUbctOo2zXurQfPab8Vvanutb/n1N+K3tVGahsUauRZ++fxDun8XrHcaKV4jiq4Hvdsa2QEnqXaVC0lS+iq4qmEZSROD2nnCvGgq46+hhqojmyZgeOtUx5OalL8nZRFKqohN6IgKVG9EBERAREQEREBERBKhEQEREBERAREQFKhEBFKg7EBSvOGIsQXiHEl0jjulaxjKqVrWtncAAHHIAZrGd8d6+l67/AFD+1B6iULzTbcY3u23CCrFxqpuKeHGKWZzmvG8EE8i9EWe7U18tVPcKN+lFM3McrTvB5wdSDvKVClBG5FrHCJUzUmCLjNTTSQytDMnxuLSPDGwhUL3x3r6Xrv8AUP7UHqFF5eOI71kf+K13+of2r0jYtP3Atxle6SQ00Zc9xzLjojWUGQREQN6bkXxM/ionyZZ6LS7LoQfalVfLwj3UnwIKVg3eC4/quzZ8eXKtu1JSzxQGOaQMdotIIz37VLtrvSfbVY6hNylVUQiIgIiICIiAilQdQQEXnWux3iaOvqWMvNQ1rZXAAZahmeZcHf8A4o+m6n8uxB6RTetC4Kr1cb3Zq2W51clTJHUaLXPy1DRByWx4rv8AHhqwVFxe0PezJsTD8d52D9epBmHvZG3Se4NHK45KWva9ukxwcOUHNeXbvfbjfat1TcqqSZ5OoE+C3mA2ALkseIrlh2sbUW6pewg+FGTmx45CEHp9FjMP3mLEFkpblCNETszLM89Fw1EdRzWTQFKKEBFKjcgIiICIiAiKUEIilBCqjHd07vvroGHOKkHFj6213Z1Kx73cm2q0VNW7LONngjlcdQHpVJySOlkc+Rxc5xLiTvJWfNbzSGa3mnx1qFOSyNdZpqG10Fa/W2sDjll8HI6vSNazRG2eI2xqsng4unHUE1ukPh07tNmfyD2H1qtupZbDd0NovlNUF2URdoSfVOo9vUveO3Gz1SdSutRvQHMZgotzaIi+DPH/AHjfvIPtN64+Pi/vG/eX21zXDNpBHKDmmzaVK6lXcaOgbpVdTFCDs03gZrrUWIbXcKjuekrI5ZciQwZ5nJc3Dm4ZNFwuqoI3Fr5o2uG0FwBUd3UvziL74TcO7hzouKOohmJEcrHkbQ1wKmSohhyEsrGZ7NJwC7s25Nyldfu6l+cw/iBO7qX5zD98Lm4c3DsKNy4O7qX5zD+IFHd9L85h/ECbg3DsIuv3dSn+0RffC+mVUErtGOaN7uRrgSm4Nw5lKIuuoRdapuNHRD+lVUMPM94CxzsX2NrsjcYs+bM/oucohzcM0pWKgxHaKk5RXGnJ5C8N9ayTHtkaKk/9k=" alt="ArızaNedir" width="617" height="160">
 <div class="tagline">Sorunu anlamak, çözümün ilk adımıdır.</div>
-</div></header>
+</div>
+</header>
 <main>
-<section class="hero"><h1>Neyin sorununu<br><span>çözmeye çalışıyorsunuz?</span></h1>
-<p>Yaşadığınız arızayı anlatın. Sorunun olası nedenlerini anlamanıza ve atmanız gereken ilk adımları belirlemenize yardımcı olalım.</p></section>
-<section><h2 class="section-title">Bir kategori seçin</h2><div class="categories">
+<section class="hero">
+<h1>Neyin sorununu<br><span>çözmeye çalışıyorsunuz?</span></h1>
+<p>Yaşadığınız arızayı anlatın. Sorunun olası nedenlerini anlamanıza ve atmanız gereken ilk adımları belirlemenize yardımcı olalım.</p>
+</section>
+<section>
+<h2 class="section-title">Bir kategori seçin</h2>
+<div class="categories">
 <div class="category" data-category="Otomobil"><div class="emoji">🚗</div><h3>Otomobil</h3><p>Motor, elektrik, mekanik</p></div>
 <div class="category" data-category="Motosiklet"><div class="emoji">🏍️</div><h3>Motosiklet</h3><p>Motor, ateşleme, bakım</p></div>
 <div class="category" data-category="Telefon"><div class="emoji">📱</div><h3>Telefon</h3><p>Donma, şarj, ekran</p></div>
 <div class="category" data-category="Elektronik"><div class="emoji">🔌</div><h3>Elektronik</h3><p>Elektrik ve devre sorunları</p></div>
 <div class="category" data-category="Ev Aletleri"><div class="emoji">🏠</div><h3>Ev Aletleri</h3><p>Makine ve cihaz arızaları</p></div>
 <div class="category" data-category="Diğer"><div class="emoji">🛠️</div><h3>Diğer</h3><p>Farklı sorunlar</p></div>
-</div></section>
-<section class="panel"><h2>Arızanızı anlatın</h2><p class="panel-description">Ne olduğunu mümkün olduğunca detaylı anlatın.</p>
+</div>
+</section>
+<section class="panel">
+<h2>Arızanızı anlatın</h2>
+<p class="panel-description">Ne olduğunu mümkün olduğunca detaylı anlatın.</p>
 <form id="diagnosisForm">
-<label for="device">Cihaz veya araç modeli</label><input id="device" type="text" placeholder="Örn. 2005 Toyota Avensis 2.0">
-<label for="problem">Yaşadığınız sorun</label><textarea id="problem" placeholder="Arızayı, belirtileri, sesleri, uyarıları ve nasıl başladığını anlatın..." required></textarea>
-<label for="duration">Sorun ne zamandır var?</label><input id="duration" type="text" placeholder="Örn. 3 gündür, bugün başladı...">
-<button class="button" type="submit">Sorunu değerlendirmeye başla</button></form>
+<label for="device">Cihaz veya araç modeli</label>
+<input id="device" type="text" placeholder="Örn. 2005 Toyota Avensis 2.0">
+<label for="problem">Yaşadığınız sorun</label>
+<textarea id="problem" placeholder="Arızayı, belirtileri, sesleri, uyarıları ve nasıl başladığını anlatın..." required></textarea>
+<label for="duration">Sorun ne zamandır var?</label>
+<input id="duration" type="text" placeholder="Örn. 3 gündür, bugün başladı...">
+<button class="button" type="submit">Sorunu değerlendirmeye başla</button>
+</form>
 <div class="result" id="result"><h3>Arıza bilgileriniz hazır</h3><div class="result-content" id="resultContent"></div></div>
 <p class="notice">ArızaNedir ön değerlendirme amacı taşır. Kritik arızalarda profesyonel kontrol gereklidir.</p>
-</section></main><footer>ArızaNedir © 2026</footer>
+</section>
+</main>
+<footer>ArızaNedir © 2026</footer>
 <script>
 let selectedCategory="";
-document.querySelectorAll(".category").forEach(category=>{category.addEventListener("click",function(){document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));this.classList.add("active");selectedCategory=this.dataset.category;});});
-document.getElementById("diagnosisForm").addEventListener("submit",function(event){event.preventDefault();if(!selectedCategory){alert("Lütfen önce bir kategori seçin.");return;}const device=document.getElementById("device").value.trim();const problem=document.getElementById("problem").value.trim();const duration=document.getElementById("duration").value.trim();const content="Kategori: "+selectedCategory+"\n\n"+"Cihaz veya araç: "+(device||"Belirtilmedi")+"\n\n"+"Arıza açıklaması:\n"+problem+"\n\n"+"Sorun süresi: "+(duration||"Belirtilmedi");document.getElementById("resultContent").textContent=content;const result=document.getElementById("result");result.classList.add("visible");result.scrollIntoView({behavior:"smooth",block:"start"});});
+document.querySelectorAll(".category").forEach(category=>{
+category.addEventListener("click",function(){
+document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
+this.classList.add("active");
+selectedCategory=this.dataset.category;
+});
+});
+document.getElementById("diagnosisForm").addEventListener("submit",function(event){
+event.preventDefault();
+if(!selectedCategory){alert("Lütfen önce bir kategori seçin.");return;}
+const device=document.getElementById("device").value.trim();
+const problem=document.getElementById("problem").value.trim();
+const duration=document.getElementById("duration").value.trim();
+const content="Kategori: "+selectedCategory+"\n\n"+
+"Cihaz veya araç: "+(device||"Belirtilmedi")+"\n\n"+
+"Arıza açıklaması:\n"+problem+"\n\n"+
+"Sorun süresi: "+(duration||"Belirtilmedi");
+document.getElementById("resultContent").textContent=content;
+const result=document.getElementById("result");
+result.classList.add("visible");
+result.scrollIntoView({behavior:"smooth",block:"start"});
+});
 </script>
 </body>
 </html>
