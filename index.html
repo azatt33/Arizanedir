@@ -146,26 +146,42 @@ document.getElementById("result").classList.remove("show");
 document.getElementById("problemForm").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function analyzeProblem(){
-const device=document.getElementById("device").value.trim();
-const problem=document.getElementById("problem").value.trim();
-const duration=document.getElementById("duration").value;
+async function analyzeProblem(){
+  const device=document.getElementById("device").value;
+  const problem=document.getElementById("problem").value;
+  const duration=document.getElementById("duration").value;
+  const category=document.querySelector(".category.active")?.dataset.category || "Belirtilmedi";
 
-if(!problem){
-alert("Lütfen sorununuzu açıklayın.");
-return;
+  if(!problem.trim()){
+    alert("Lütfen sorununuzu açıklayın.");
+    return;
+  }
+
+  const resultText=document.getElementById("resultText");
+  document.getElementById("result").classList.add("show");
+  resultText.textContent="Sorununuz yapay zeka tarafından analiz ediliyor...";
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+
+  try{
+    const response=await fetch("/api/analyze",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({category,device,problem,duration})
+    });
+
+    const data=await response.json();
+
+    if(!response.ok){
+      throw new Error(data.error || "Analiz başarısız.");
+    }
+
+    resultText.textContent=data.answer;
+  }catch(error){
+    resultText.textContent="Analiz sırasında hata oluştu: "+error.message;
+  }
 }
 
-const resultText=document.getElementById("resultText");
-resultText.innerHTML="<strong>Kategori:</strong> "+selectedCategory+
-"<br><strong>Cihaz:</strong> "+(device||"Belirtilmedi")+
-"<br><strong>Belirti:</strong> "+problem.replace(/</g,"&lt;").replace(/>/g,"&gt;")+
-"<br><strong>Süre:</strong> "+(duration||"Belirtilmedi")+
-"<br><br>Bu bilgiler henüz gerçek yapay zeka analiz motoruna gönderilmiyor. Bir sonraki geliştirme aşamasında belirtilerinizi analiz eden yapay zeka sistemini bağlayacağız.";
 
-document.getElementById("result").classList.add("show");
-document.getElementById("result").scrollIntoView({behavior:"smooth",block:"center"});
-}
 </script>
 </body>
 </html>
