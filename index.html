@@ -1,400 +1,340 @@
-
 <!DOCTYPE html>
 <html lang="tr">
-<head><meta name="google-site-verification" content="BM7EDmdNDNFSGN0neSQKYBchxR5n8fvmrMTuNy-5Ctw" />
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ArızaNedir</title>
+<title>ArızaNedir | Sorununuzu Bulun</title>
+<meta name="description" content="Yapay zeka destekli arıza tespit ve çözüm platformu.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f7f9f8;color:#17221c}
-header{background:white;padding:20px;border-bottom:1px solid #e8ece9}
+header{background:white;padding:18px;border-bottom:1px solid #e5eae7}
 .header-inner{max-width:1000px;margin:auto}
-.logo{font-size:24px;font-weight:800;color:#16834a}
+.logo{font-size:25px;font-weight:800;color:#16834a}
 .logo span{color:#17221c}
-.hero{text-align:center;padding:60px 20px 35px}
-.hero h1{font-size:clamp(32px,7vw,48px);line-height:1.2;margin-bottom:18px}
+.hero{text-align:center;padding:45px 20px 30px}
+.hero h1{font-size:clamp(32px,7vw,48px);line-height:1.2;margin-bottom:15px}
 .hero h1 span{color:#16834a}
-.hero p{max-width:600px;margin:auto;color:#647168;font-size:17px;line-height:1.7}
+.hero p{max-width:600px;margin:auto;color:#647168;font-size:17px;line-height:1.6}
 .container{max-width:900px;margin:auto;padding:20px}
 .section-title{font-size:20px;margin-bottom:20px}
-.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.category{background:white;border:1px solid #e3e9e5;border-radius:16px;padding:22px 18px;cursor:pointer;transition:.2s}
-.category:hover{border-color:#16834a;transform:translateY(-3px)}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.category{background:white;border:1px solid #e3e9e5;border-radius:15px;padding:20px;text-align:center;cursor:pointer;transition:.2s}
+.category:hover{border-color:#16834a;transform:translateY(-2px)}
 .category.active{border:2px solid #16834a;background:#f0faf4}
 .emoji{font-size:32px;margin-bottom:12px}
 .category h3{margin-bottom:7px}
 .category p{font-size:14px;color:#78847c;line-height:1.5}
-.form-box{display:none;margin-top:30px;background:white;padding:25px;border-radius:18px;border:1px solid #e3e9e5}
+.form-box{display:none;margin-top:30px;background:white;padding:24px;border-radius:18px;border:1px solid #e3e9e5}
 .form-box.show{display:block}
-.form-box p{color:#718078;margin:15px 0;line-height:1.6}
-label{display:block;margin:18px 0 8px;font-weight:600}
-input,textarea,select{width:100%;padding:14px;border:1px solid #dce4de;border-radius:10px;font-size:16px;background:white}
-textarea{min-height:130px}
-button{border:none;cursor:pointer}
-.submit-btn{width:100%;background:#16834a;color:white;padding:16px;font-size:16px;font-weight:700;border-radius:12px;margin-top:22px}
-.result{display:none;margin-top:25px;padding:20px;background:#f0faf4;border:1px solid #d0ead9;border-radius:14px;line-height:1.7;white-space:pre-wrap}
+.form-box h2{color:#16834a;margin-bottom:15px}
+.form-box p{color:#718078;margin:10px 0;line-height:1.5}
+label{display:block;font-weight:600;margin:18px 0 8px}
+input,textarea,select{width:100%;padding:14px;border:1px solid #dce4df;border-radius:10px;font-size:16px;background:white}
+textarea{min-height:130px;resize:vertical}
+button{border:0;border-radius:10px;padding:15px 20px;font-size:16px;font-weight:bold;cursor:pointer}
+.primary{background:#16834a;color:white;width:100%;margin-top:20px}
+.primary:disabled{opacity:.5}
+.upload-box{border:2px dashed #b9d9c5;border-radius:12px;padding:20px;text-align:center;margin-top:15px}
+.upload-box input{border:0;padding:10px}
+.preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.preview img{width:100px;height:100px;object-fit:cover;border-radius:10px}
+.preview video{width:160px;border-radius:10px}
+.result{display:none;background:#f0faf4;border:1px solid #b8ddc5;border-radius:14px;padding:20px;margin-top:25px;white-space:pre-wrap;line-height:1.7}
 .result.show{display:block}
-.notice{margin-top:20px;background:#fff8e8;color:#7b5c1c;border-radius:12px;padding:15px;font-size:13px;line-height:1.6}
-.media-area{margin-top:20px;padding:18px;border:1px dashed #b8cfc0;border-radius:14px;background:#f8fcf9}
-.media-area small{display:block;color:#647168;line-height:1.6;margin-top:7px}
-.media-previews{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.preview-item{position:relative;width:130px;max-width:45%;border:1px solid #dce4de;border-radius:12px;padding:7px;background:white;overflow:hidden}
-.preview-item img,.preview-item video{width:100%;display:block;border-radius:8px;max-height:130px;object-fit:cover}
-.preview-item audio{width:100%;max-width:100%}
-.preview-item .filename{font-size:12px;overflow-wrap:anywhere;margin-top:5px;color:#526158}
-.remove-media{background:#b42318;color:white;border-radius:50%;width:26px;height:26px;position:absolute;top:5px;right:5px;font-size:18px;line-height:26px}
-.media-area input[type=file]{padding:10px;margin-top:7px}
-.record-btn{background:#16834a;color:white;padding:12px;border-radius:10px;width:100%;margin-top:10px;font-weight:700}
-.record-btn.stop{background:#b42318}
-footer{margin-top:60px;background:white;border-top:1px solid #e8ece9;text-align:center;padding:30px 20px;color:#78847c;font-size:14px}
-@media(max-width:600px){.categories{grid-template-columns:1fr}.hero{padding-top:45px}.form-box{padding:20px}}
+.notice{background:#fff8e9;padding:15px;border-radius:12px;margin-top:20px;color:#765d26;font-size:14px;line-height:1.5}
+footer{text-align:center;padding:30px;color:#78847c;font-size:13px}
+@media(max-width:500px){
+.hero{padding:35px 15px 20px}
+.container{padding:15px}
+.category{padding:15px}
+.form-box{padding:18px}
+}
 </style>
 </head>
 <body>
-<header><div class="header-inner"><div class="logo">Arıza<span>Nedir</span></div></div></header>
+
+<header>
+<div class="header-inner">
+<div class="logo">Arıza<span>Nedir</span></div>
+</div>
+</header>
 
 <section class="hero">
-<h1>Neyin sorununu<br><span>çözmeye çalışıyorsunuz?</span></h1>
-<p>Sorununuzu anlatın. Belirtileri değerlendirelim, olası nedenleri bulalım ve çözüm yolunu birlikte belirleyelim.</p>
+<h1>Arızanı Bul,<span> Çözümünü Öğren</span></h1>
+<p>Yaşadığın sorunu anlat, fotoğraf veya kayıt ekle.
+Yapay zekâ ile olası arızaları öğren ve çözüm yollarını keşfet.</p>
 </section>
 
 <main class="container">
-<h2 class="section-title">Cihazınızı seçin</h2>
+<h2 class="section-title">Sorun yaşadığın cihazı seç</h2>
+
 <div class="categories">
-
-<div class="category" onclick="selectCategory('Otomobil',this)">
-<div class="emoji">🚗</div><h3>Otomobil</h3>
-<p>Motor, elektrik, şanzıman ve diğer araç sorunları.</p>
+<div class="category" data-category="Otomobil">
+<div class="emoji">🚗</div>
+<h3>Otomobil</h3>
+<p>Motor, şanzıman, elektrik ve diğer sorunlar</p>
 </div>
 
-<div class="category" onclick="selectCategory('Motosiklet',this)">
-<div class="emoji">🏍️</div><h3>Motosiklet</h3>
-<p>Motor, mekanik, elektronik ve performans sorunları.</p>
+<div class="category" data-category="Motosiklet">
+<div class="emoji">🏍️</div>
+<h3>Motosiklet</h3>
+<p>Motor, mekanik ve elektrik sorunları</p>
 </div>
 
-<div class="category" onclick="selectCategory('Telefon',this)">
-<div class="emoji">📱</div><h3>Telefon</h3>
-<p>Batarya, ekran, yazılım ve bağlantı problemleri.</p>
+<div class="category" data-category="Telefon">
+<div class="emoji">📱</div>
+<h3>Telefon</h3>
+<p>Telefon arızaları ve teknik sorunlar</p>
 </div>
 
-<div class="category" onclick="selectCategory('Elektronik',this)">
-<div class="emoji">💻</div><h3>Elektronik</h3>
-<p>Bilgisayar, televizyon ve elektronik cihaz sorunları.</p>
+<div class="category" data-category="Elektronik">
+<div class="emoji">🔌</div>
+<h3>Elektronik</h3>
+<p>Elektronik cihazların arıza tespiti</p>
 </div>
 
-<div class="category" onclick="selectCategory('Ev Aletleri',this)">
-<div class="emoji">🧰</div><h3>Ev Aletleri</h3>
-<p>Beyaz eşya ve ev cihazlarının arızaları.</p>
+<div class="category" data-category="Ev Aletleri">
+<div class="emoji">🏠</div>
+<h3>Ev Aletleri</h3>
+<p>Ev cihazları ve beyaz eşya sorunları</p>
 </div>
 
-<div class="category" onclick="selectCategory('Diğer',this)">
-<div class="emoji">🔧</div><h3>Diğer Cihazlar</h3>
-<p>Listede olmayan cihaz ve ekipmanlar.</p>
+<div class="category" data-category="Diğer">
+<div class="emoji">🛠️</div>
+<h3>Diğer</h3>
+<p>Diğer cihaz ve ekipman sorunları</p>
+</div>
 </div>
 
-</div>
+<div class="form-box" id="formBox">
+<h2>Arızanı anlat</h2>
+<p>Ne kadar detay verirsen, değerlendirme o kadar faydalı olabilir.</p>
 
-<div class="form-box" id="problemForm">
-<h2 id="selectedTitle">Sorununuzu anlatın</h2>
-<p>Cihazınızla ilgili bilgileri girin. Daha doğru bir değerlendirme için ayrıntı vermeniz önemlidir.</p>
+<label for="device">Cihaz / araç modeli</label>
+<input id="device" placeholder="Örn: Toyota Avensis 2005 2.0">
 
-<label>Cihaz / Model</label>
-<input type="text" id="device" placeholder="Örn: Toyota Corolla 2012">
+<label for="problem">Yaşadığın sorun</label>
+<textarea id="problem" placeholder="Sorunu detaylı olarak anlat..."></textarea>
 
-<label>Belirti veya sorun</label>
-<textarea id="problem" placeholder="Sorunu ne zaman fark ettiniz? Ne oluyor? Ses, koku, ışık, performans değişikliği var mı?"></textarea>
-
-<label>Ne zamandır devam ediyor?</label>
+<label for="duration">Sorun ne zamandır var?</label>
 <select id="duration">
 <option value="">Seçiniz</option>
 <option>Bugün başladı</option>
 <option>Birkaç gündür</option>
-<option>Bir haftadır</option>
-<option>Bir aydan uzun</option>
-<option>Aralıklı olarak oluyor</option>
-</select>
-
-<div class="media-area">
-<h3>📷 Fotoğraf ekleyin</h3>
-<small>En fazla 4 fotoğraf, her biri 5 MB.</small>
+<option>Birkaç haftadır</option>
+<option>Aylardır</option>
+<option>Uzun zamandır</option>
+</select> <label>Fotoğraf ekle (en fazla 3)</label>
+<div class="upload-box">
+<p>📷 Arızanın fotoğraflarını ekle</p>
 <input type="file" id="images" accept="image/*" multiple>
-<div class="media-previews" id="imagePreview"></div>
+<div class="preview" id="imagePreview"></div>
+</div>
 
-<h3 style="margin-top:25px">🎥 Video ekleyin</h3>
-<small>Maksimum 15 saniye, 30 MB.</small>
+<label>Video ekle</label>
+<div class="upload-box">
+<p>🎥 Arızayı gösteren video</p>
 <input type="file" id="video" accept="video/*">
-<div class="media-previews" id="videoPreview"></div>
-
-<h3 style="margin-top:25px">🎙️ Ses ekleyin</h3>
-<small>Ses dosyası yükleyin veya mikrofonla kayıt yapın.</small>
-<input type="file" id="audio" accept="audio/*">
-<div class="media-previews" id="audioPreview"></div>
-
-<button type="button" class="record-btn" id="recordBtn" onclick="toggleRecording()">🎙️ Ses kaydet</button>
-<div id="recordStatus" style="margin-top:10px;font-size:14px"></div>
+<div class="preview" id="videoPreview"></div>
 </div>
 
-<button class="submit-btn" onclick="analyzeProblem()">Sorunu Değerlendir</button>
-
-<div class="result" id="result">
-<h3>ArızaNedir değerlendirmesi</h3>
-<p id="resultText"></p>
+<label>Ses kaydı</label>
+<div class="upload-box">
+<p>🎤 Sesli olarak sorunu anlat</p>
+<button type="button" id="recordBtn" class="primary">Ses kaydını başlat</button>
+<p id="recordStatus"></p>
+<audio id="audioPreview" controls style="display:none;width:100%;margin-top:10px"></audio>
 </div>
+
+<button class="primary" id="analyzeBtn" onclick="analyzeProblem()">
+Arızamı Analiz Et
+</button>
+
+<div id="result" class="result"></div>
 
 <div class="notice">
-Bu platformun değerlendirmeleri ön teşhis niteliğindedir. Güvenlik açısından kritik arızalarda cihazı kullanmayı bırakın ve uzman desteği alın.
+⚠️ Yapay zekâ tarafından sunulan değerlendirmeler ön bilgi niteliğindedir.
+Güvenlik açısından kritik arızalarda uzman kontrolü gereklidir.
 </div>
 </div>
 </main>
 
 <footer>
-<div class="logo">Arıza<span>Nedir</span></div>
-<p style="margin-top:10px">Sorunu anlamak, çözümün ilk adımıdır.</p>
-<p style="margin-top:15px">© 2026 ArızaNedir</p>
-</footer>
+ArızaNedir © 2026 | Sorunu öğren, çözümünü keşfet.
+</footer> <script>
+let selectedCategory = "";
+let recorder = null;
+let chunks = [];
+let recordingTimer = null;
 
-<script>
-let selectedCategory="";
-let mediaRecorder=null;
-let recordedChunks=[];
-let recordingTimer=null;
-let recordingSeconds=0;
-let recordedAudioFile=null;
+const categories = document.querySelectorAll(".category");
+const formBox = document.getElementById("formBox");
 
-function selectCategory(category,element){
-selectedCategory=category;
-document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
-element.classList.add("active");
-document.getElementById("selectedTitle").textContent=category+" sorununu anlatın";
-document.getElementById("problemForm").classList.add("show");
-document.getElementById("result").classList.remove("show");
-document.getElementById("problemForm").scrollIntoView({behavior:"smooth",block:"start"});
-}
+categories.forEach(card => {
+    card.addEventListener("click", () => {
+        categories.forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
 
-function showPreview(file,type,container){
-const item=document.createElement("div");
-item.className="preview-item";
+        selectedCategory = card.dataset.category;
+        formBox.classList.add("show");
 
-if(type==="image"){
-const img=document.createElement("img");
-img.src=URL.createObjectURL(file);
-item.appendChild(img);
-}
-else if(type==="video"){
-const video=document.createElement("video");
-video.src=URL.createObjectURL(file);
-video.controls=true;
-item.appendChild(video);
-}
-else if(type==="audio"){
-const audio=document.createElement("audio");
-audio.src=URL.createObjectURL(file);
-audio.controls=true;
-item.appendChild(audio);
-}
-
-const name=document.createElement("div");
-name.className="filename";
-name.textContent=file.name;
-item.appendChild(name);
-
-const remove=document.createElement("button");
-remove.className="remove-media";
-remove.type="button";
-remove.textContent="×";
-remove.onclick=()=>{
-item.remove();
-if(type==="video")document.getElementById("video").value="";
-if(type==="audio"){
-document.getElementById("audio").value="";
-recordedAudioFile=null;
-}
-};
-item.appendChild(remove);
-container.appendChild(item);
-}
-
-document.getElementById("images").addEventListener("change",function(){
-const files=Array.from(this.files);
-const preview=document.getElementById("imagePreview");
-preview.innerHTML="";
-
-if(files.length>4){
-alert("En fazla 4 fotoğraf ekleyebilirsiniz.");
-this.value="";
-return;
-}
-
-for(const file of files){
-if(file.size>5*1024*1024){
-alert("Fotoğraflar 5 MB'dan küçük olmalıdır.");
-preview.innerHTML="";
-this.value="";
-return;
-}
-showPreview(file,"image",preview);
-}
+        formBox.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
 });
 
-document.getElementById("video").addEventListener("change",function(){
-const preview=document.getElementById("videoPreview");
-preview.innerHTML="";
-const file=this.files[0];
+document.getElementById("images").addEventListener("change", function() {
+    const preview = document.getElementById("imagePreview");
+    preview.innerHTML = "";
 
-if(!file)return;
+    const files = Array.from(this.files).slice(0,3);
 
-if(file.size>30*1024*1024){
-alert("Video 30 MB'dan büyük olamaz.");
-this.value="";
-return;
-}
-
-const video=document.createElement("video");
-video.preload="metadata";
-video.src=URL.createObjectURL(file);
-
-video.onloadedmetadata=()=>{
-if(video.duration>15){
-alert("Video en fazla 15 saniye olmalıdır.");
-document.getElementById("video").value="";
-preview.innerHTML="";
-return;
-}
-showPreview(file,"video",preview);
-};
+    files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            preview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+    });
 });
 
-document.getElementById("audio").addEventListener("change",function(){
-const preview=document.getElementById("audioPreview");
-preview.innerHTML="";
-recordedAudioFile=null;
-const file=this.files[0];
+document.getElementById("video").addEventListener("change", function() {
+    const preview = document.getElementById("videoPreview");
+    preview.innerHTML = "";
 
-if(!file)return;
-
-if(file.size>15*1024*1024){
-alert("Ses dosyası 15 MB'dan büyük olamaz.");
-this.value="";
-return;
-}
-
-showPreview(file,"audio",preview);
+    if(this.files[0]){
+        const video = document.createElement("video");
+        video.src = URL.createObjectURL(this.files[0]);
+        video.controls = true;
+        preview.appendChild(video);
+    }
 });
 
-async function toggleRecording(){
-const btn=document.getElementById("recordBtn");
-const status=document.getElementById("recordStatus");
+document.getElementById("recordBtn").addEventListener("click", async function() {
+    if(recorder && recorder.state === "recording"){
+        recorder.stop();
+        return;
+    }
 
-if(mediaRecorder && mediaRecorder.state==="recording"){
-mediaRecorder.stop();
-return;
-}
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({audio:true});
 
-try{
-const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-recordedChunks=[];
-recordingSeconds=0;
+        chunks = [];
+        recorder = new MediaRecorder(stream);
 
-mediaRecorder=new MediaRecorder(stream);
+        recorder.ondataavailable = e => {
+            if(e.data.size > 0) chunks.push(e.data);
+        };
 
-mediaRecorder.ondataavailable=e=>{
-if(e.data.size>0)recordedChunks.push(e.data);
-};
+        recorder.onstop = () => {
+            const blob = new Blob(chunks, {type: recorder.mimeType});
+            const audioURL = URL.createObjectURL(blob);
 
-mediaRecorder.onstop=()=>{
-stream.getTracks().forEach(track=>track.stop());
-clearInterval(recordingTimer);
+            const audio = document.getElementById("audioPreview");
+            audio.src = audioURL;
+            audio.style.display = "block";
 
-const blob=new Blob(recordedChunks,{type:mediaRecorder.mimeType || "audio/webm"});
-recordedAudioFile=new File([blob],"ArizaNedir-ses.webm",{type:blob.type});
+            stream.getTracks().forEach(track => track.stop());
 
-if(recordedAudioFile.size>15*1024*1024){
-alert("Kaydedilen ses dosyası çok büyük.");
-recordedAudioFile=null;
-return;
-}
+            document.getElementById("recordStatus").textContent =
+                "Kayıt tamamlandı.";
+        };
 
-const preview=document.getElementById("audioPreview");
-preview.innerHTML="";
-showPreview(recordedAudioFile,"audio",preview);
+        recorder.start();
 
-btn.textContent="🎙️ Yeniden kaydet";
-btn.classList.remove("stop");
-status.textContent="Ses kaydı tamamlandı.";
-document.getElementById("audio").value="";
-};
+        document.getElementById("recordBtn").textContent = "Kaydı bitir";
+        document.getElementById("recordStatus").textContent =
+            "Kayıt başladı. En fazla 20 saniye.";
 
-mediaRecorder.start();
-btn.textContent="⏹️ Kaydı durdur";
-btn.classList.add("stop");
-status.textContent="Kayıt başladı: 0 saniye";
+        recordingTimer = setTimeout(() => {
+            if(recorder && recorder.state === "recording"){
+                recorder.stop();
+                document.getElementById("recordBtn").textContent =
+                    "Ses kaydını başlat";
+            }
+        }, 20000);
 
-recordingTimer=setInterval(()=>{
-recordingSeconds++;
-status.textContent="Kayıt: "+recordingSeconds+" saniye";
-
-if(recordingSeconds>=20 && mediaRecorder.state==="recording"){
-mediaRecorder.stop();
-}
-},1000);
-
-}catch(error){
-alert("Mikrofon açılamadı. Tarayıcı mikrofon iznini kontrol edin.");
-}
-}
-
-async function analyzeProblem(){
-const device=document.getElementById("device").value;
-const problem=document.getElementById("problem").value;
-const duration=document.getElementById("duration").value;
-const category=selectedCategory || "Belirtilmedi";
-
-if(!problem.trim()){
-alert("Lütfen sorununuzu açıklayın.");
-return;
-}
-
-const result=document.getElementById("result");
-const resultText=document.getElementById("resultText");
-
-result.classList.add("show");
-resultText.textContent="Sorunuz analiz ediliyor...";
-result.scrollIntoView({behavior:"smooth"});
-
-try{
-const response=await fetch("/api/analyze",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({category,device,problem,duration})
+    } catch(error) {
+        alert("Mikrofon izni verilmedi veya mikrofon kullanılamıyor.");
+    }
 });
 
-const data=await response.json();
+async function analyzeProblem() {
+    const device = document.getElementById("device").value.trim();
+    const problem = document.getElementById("problem").value.trim();
+    const duration = document.getElementById("duration").value;
 
-if(!response.ok){
-throw new Error(data.error || "Analiz başarısız.");
+    const result = document.getElementById("result");
+    const button = document.getElementById("analyzeBtn");
+
+    if(!selectedCategory){
+        alert("Önce cihaz kategorisini seç.");
+        return;
+    }
+
+    if(!problem){
+        alert("Lütfen yaşadığın sorunu anlat.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Analiz yapılıyor...";
+    result.classList.add("show");
+    result.textContent = "Yapay zekâ sorunu değerlendiriyor, lütfen bekle...";
+
+    try {
+        const imageFiles = Array.from(
+            document.getElementById("images").files
+        ).slice(0,3);
+
+        const images = await Promise.all(
+            imageFiles.map(file => {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            })
+        );
+
+        const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                category: selectedCategory,
+                device: device,
+                problem: problem,
+                duration: duration,
+                images: images
+            })
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+            throw new Error(data.error || "Analiz başarısız oldu.");
+        }
+
+        result.textContent = data.analysis || data.result || data.text ||
+            JSON.stringify(data);
+
+    } catch(error) {
+        result.textContent =
+            "Analiz sırasında bir hata oluştu: " + error.message;
+    }
+
+    button.disabled = false;
+    button.textContent = "Arızamı Analiz Et";
 }
 
-let answer=data.answer;
-
-const images=document.getElementById("images").files.length;
-const video=document.getElementById("video").files.length;
-const audio=document.getElementById("audio").files.length || (recordedAudioFile?1:0);
-
-if(images || video || audio){
-answer+="\n\n--- Eklediğiniz medya ---\n";
-if(images)answer+="Fotoğraf: "+images+" adet\n";
-if(video)answer+="Video: Eklendi\n";
-if(audio)answer+="Ses: Eklendi\n";
-answer+="\nMedya dosyaları bu sürümde sisteme yüklenmiş değildir; değerlendirme metin üzerinden yapılmıştır.";
-}
-
-resultText.textContent=answer;
-
-}catch(error){
-resultText.textContent="Analiz sırasında hata oluştu: "+error.message;
-}
-}
 </script>
 </body>
 </html>
